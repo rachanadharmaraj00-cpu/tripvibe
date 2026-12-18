@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TripVibe | Discover Your Perfect Trip</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fffaf7;
+            color: #40364a;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: #a477b5;
+        }
+
+        .logo span {
+            color: #f29b9b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #51475a;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #b27ac5;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            padding: 80px 8%;
+            background:
+                linear-gradient(90deg,
+                rgba(27, 24, 40, 0.72),
+                rgba(27, 24, 40, 0.12)),
+                url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1800")
+                center/cover no-repeat;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 9px 18px;
+            border-radius: 30px;
+            margin-bottom: 22px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: #ffd4b8;
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+            max-width: 550px;
+        }
+
+        .main-button {
+            display: inline-block;
+            padding: 15px 32px;
+            background: #f4a4a4;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .main-button:hover {
+            background: #d985a0;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .section-tag {
+            color: #bd86c8;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: #55425f;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #82788a;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* WHY TRIPVIBE */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 22px;
+            box-shadow: 0 7px 25px rgba(90,60,100,0.07);
+        }
+
+        .feature-card .emoji {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #74577f;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #82788a;
+            line-height: 1.8;
+        }
+
+        /* POPULAR DESTINATIONS */
+
+        .popular-section {
+            background: #f7eef8;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .popular-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 7px 25px rgba(90,60,100,0.08);
+            transition: 0.3s;
+        }
+
+        .popular-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .popular-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .popular-card-content {
+            padding: 22px;
+        }
+
+        .popular-card h3 {
+            color: #74577f;
+            margin-bottom: 7px;
+        }
+
+        .popular-card p {
+            font-size: 13px;
+            color: #82788a;
+            line-height: 1.7;
+        }
+
+        /* PLANNER SECTION */
+
+        #planner {
+            background: #fffaf7;
+        }
+
+        .planner-intro {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* TRAVEL GUIDE */
+
+        .guide-section {
+            background: #fceff0;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .guide-card {
+            padding: 28px;
+            background: white;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .guide-card h3 {
+            color: #a477b5;
+            margin-bottom: 12px;
+        }
+
+        .guide-card p {
+            color: #82788a;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* ABOUT US */
+
+        .about-section {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .about-content p {
+            color: #82788a;
+            font-size: 15px;
+            line-height: 2;
+            margin-top: 18px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #51415e;
+            color: white;
+            padding: 45px 8%;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #e5dbe9;
+            line-height: 1.9;
+        }
+
+        footer a {
+            color: #ffd4b8;
+            text-decoration: none;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 540px;
+                padding: 55px 7%;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .features,
+            .popular-grid,
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Trip<span>Vibe.</span>
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="#home">Home</a></li>
+
+            <li><a href="#planner">Plan Your Trip</a></li>
+
+            <li><a href="#destinations">Destinations</a></li>
+
+            <li><a href="#guide">Travel Guide</a></li>
+
+            <li><a href="#about">About Us</a></li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- HOMEPAGE / HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                YOUR JOURNEY STARTS HERE ✈️
+            </div>
+
+            <h1>
+                Discover the World.<br>
+                Find Your <span>Vibe.</span>
+            </h1>
+
+            <p>
+                Every traveller has a different dream.
+                Tell us your mood, interests and budget.
+                TripVibe helps you discover destinations
+                and create unforgettable travel experiences.
+            </p>
+
+            <a href="#planner" class="main-button">
+                Plan Your Trip ✨
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY TRIPVIBE -->
+
+    <section class="section">
+
+        <div class="section-tag">
+            TRAVEL MADE PERSONAL
+        </div>
+
+        <h2 class="section-title">
+            Why Choose TripVibe?
+        </h2>
+
+        <p class="section-description">
+            Your next adventure is just a few choices away.
+            Discover destinations that match your travel style.
+        </p>
+
+        <div class="features">
+
+            <div class="feature-card">
+
+                <div class="emoji">🌍</div>
+
+                <h3>Explore Everywhere</h3>
+
+                <p>
+                    Discover beautiful destinations across
+                    Karnataka, India and around the world.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="emoji">💖</div>
+
+                <h3>Personalised Suggestions</h3>
+
+                <p>
+                    Get travel recommendations based on
+                    your interests, mood and preferences.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="emoji">💰</div>
+
+                <h3>Budget Friendly</h3>
+
+                <p>
+                    Explore destinations according to
+                    your travel budget and distance preferences.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- POPULAR DESTINATIONS -->
+
+    <section class="section popular-section" id="destinations">
+
+        <div class="section-tag">
+            GET INSPIRED
+        </div>
+
+        <h2 class="section-title">
+            Popular Destinations
+        </h2>
+
+        <p class="section-description">
+            From peaceful mountains to beautiful beaches,
+            discover some amazing places for your next adventure.
+        </p>
+
+        <div class="popular-grid">
+
+            <div class="popular-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=900"
+                    alt="Coorg"
+                >
+
+                <div class="popular-card-content">
+
+                    <h3>🌿 Coorg</h3>
+
+                    <p>
+                        Experience coffee plantations,
+                        green hills and refreshing waterfalls
+                        in Karnataka.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="popular-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=900"
+                    alt="Goa"
+                >
+
+                <div class="popular-card-content">
+
+                    <h3>🏖️ Goa</h3>
+
+                    <p>
+                        Enjoy beautiful beaches, exciting
+                        activities and unforgettable sunsets.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="popular-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=900"
+                    alt="Bali"
+                >
+
+                <div class="popular-card-content">
+
+                    <h3>🌴 Bali</h3>
+
+                    <p>
+                        Discover tropical beaches, beautiful
+                        temples and peaceful island experiences.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br><br>
+
+        <a href="#planner" class="main-button">
+            Find Your Destination →
+        </a>
+
+    </section>
+
+
+    <!-- TRIP PLANNER -->
+
+    <section class="section" id="planner">
+
+        <div class="planner-intro">
+
+            <div class="section-tag">
+                YOUR ADVENTURE BEGINS
+            </div>
+
+            <h2 class="section-title">
+                Plan Your Perfect Trip ✈️
+            </h2>
+
+            <p class="section-description">
+                Answer a few simple questions.
+                We'll recommend destinations that match
+                your travel mood, budget and interests.
+            </p>
+
+        </div>
+
+
+        <div class="planner-container">
+
+            <div class="planner-form">
+
+                <label for="mood">🌈 What's your travel mood?</label>
+
+                <select id="mood">
+                    <option value="">Select your mood</option>
+                    <option value="Adventure">Adventure</option>
+                    <option value="Relaxation">Relaxation</option>
+                    <option value="Romantic">Romantic</option>
+                    <option value="Nature">Nature</option>
+                    <option value="Fun and Entertainment">Fun and Entertainment</option>
+                </select>
+
+
+                <label for="company">👥 Who are you travelling with?</label>
+
+                <select id="company">
+                    <option value="">Select your travel companion</option>
+                    <option value="Solo">Solo</option>
+                    <option value="Partner">Partner</option>
+                    <option value="Friends">Friends</option>
+                    <option value="Family">Family</option>
+                </select>
+
+
+                <label for="food">🍽️ What are your food preferences?</label>
+
+                <select id="food">
+                    <option value="">Select food preference</option>
+                    <option value="Vegetarian">Vegetarian</option>
+                    <option value="Non-Vegetarian">Non-Vegetarian</option>
+                    <option value="Vegan">Vegan</option>
+                    <option value="Any">Any</option>
+                </select>
+
+
+                <label for="budget">💰 What's your budget per person?</label>
+
+                <select id="budget">
+                    <option value="">Select your budget</option>
+                    <option value="Below ₹3,000">Below ₹3,000</option>
+                    <option value="₹3,000–₹7,000">₹3,000 – ₹7,000</option>
+                    <option value="₹7,000–₹15,000">₹7,000 – ₹15,000</option>
+                    <option value="₹15,000–₹30,000">₹15,000 – ₹30,000</option>
+                    <option value="Above ₹30,000">Above ₹30,000</option>
+                </select>
+
+
+                <label for="distance">🧭 How far would you like to travel?</label>
+
+                <select id="distance">
+                    <option value="">Select travel distance</option>
+                    <option value="Nearby">Nearby</option>
+                    <option value="Long Distance">Long Distance</option>
+                    <option value="Anywhere">Anywhere</option>
+                </select>
+
+
+                <label for="season">🌤️ Which season do you prefer?</label>
+
+                <select id="season">
+                    <option value="">Select preferred season</option>
+                    <option value="Summer">Summer</option>
+                    <option value="Winter">Winter</option>
+                    <option value="Monsoon">Monsoon</option>
+                    <option value="Any Season">Any Season</option>
+                </select>
+
+
+                <label for="interest">🎯 What activities interest you?</label>
+
+                <select id="interest">
+                    <option value="">Select your interest</option>
+                    <option value="Beaches">Beaches</option>
+                    <option value="Mountains">Mountains</option>
+                    <option value="Waterfalls">Waterfalls</option>
+                    <option value="Trekking">Trekking</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Sightseeing">Sightseeing</option>
+                </select>
+
+
+                <button type="button" onclick="findMyTrip()">
+                    Find My Trip ✨
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECOMMENDATIONS APPEAR HERE -->
+
+        <div id="recommendations"></div>
+
+    </section>
+
+
+    <!-- TRAVEL GUIDE -->
+
+    <section class="section guide-section" id="guide">
+
+        <div class="section-tag">
+            TRAVEL SMARTER
+        </div>
+
+        <h2 class="section-title">
+            Your Little Travel Guide 🧳
+        </h2>
+
+        <p class="section-description">
+            A few simple tips to make your journeys
+            more comfortable and memorable.
+        </p>
+
+        <div class="guide-grid">
+
+            <div class="guide-card">
+
+                <h3>🎒 Pack Smart</h3>
+
+                <p>
+                    Carry comfortable clothes, important
+                    documents, medicines and essential
+                    travel items.
+                </p>
+
+            </div>
+
+            <div class="guide-card">
+
+                <h3>💰 Plan Your Budget</h3>
+
+                <p>
+                    Estimate your transport, accommodation,
+                    food and sightseeing expenses before travelling.
+                </p>
+
+            </div>
+
+            <div class="guide-card">
+
+                <h3>📍 Travel Safely</h3>
+
+                <p>
+                    Check local weather, follow safety rules
+                    and keep emergency contacts handy.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT US -->
+
+    <section class="section about-section" id="about">
+
+        <div class="about-content">
+
+            <div class="section-tag">
+                GET TO KNOW US
+            </div>
+
+            <h2 class="section-title">
+                About TripVibe 💜
+            </h2>
+
+            <p>
+                TripVibe is a travel destination recommendation
+                system designed to make travel planning easier
+                and more exciting.
+            </p>
+
+            <p>
+                It suggests destinations based on users'
+                travel mood, companions, food preferences,
+                budget, preferred season, travel distance
+                and activities.
+            </p>
+
+            <p>
+                Whether you dream of exploring the beautiful
+                places of Karnataka, travelling across India
+                or discovering international destinations,
+                TripVibe helps you find a journey that matches
+                your vibe.
+            </p>
+
+            <p>
+                Our website focuses on travel inspiration,
+                destination recommendations and suggested
+                itineraries. Booking and reservations are
+                not provided.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>TripVibe. 🌍</h2>
+
+        <p>
+            Discover the World. Find Your Vibe.
+        </p>
+
+        <br>
+
+        <p>
+            Made with ❤️ for travel lovers.
+        </p>
+
+        <p>
+            © 2026 TripVibe. All Rights Reserved.
+        </p>
+
+        <br>
+
+        <p>
+            Explore. Experience. Enjoy.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT CONNECTION -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
